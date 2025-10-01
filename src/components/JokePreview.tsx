@@ -7,7 +7,7 @@ const AllJokesDiv = styled.div`
     justify-content: space-evenly;
     background-color: bisque;
 `;
-
+// this is from the tazmanian github profs code similar structure
 const SingleJokeDiv = styled.div<{status: string}>`
     display: flex;
     flex-direction: column;   
@@ -27,6 +27,7 @@ export default function JokePreview(props : { data: Joke[] } ){
         <AllJokesDiv>
             {
                 props.data.map((joke: Joke) =>
+                    // mapping from the created joke type
                     <SingleJokeDiv key={joke.id} status={joke.type}>
                         <h1>{joke.setup}</h1>
                         <p>{joke.type !== "general" ? "(Not General)" : ""}</p>
